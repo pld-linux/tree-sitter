@@ -10,16 +10,16 @@
 Summary:	An incremental parsing system for programming tools
 Summary(pl.UTF-8):	System przyrostowej analizy składni dla narzędzi programistycznych
 Name:		tree-sitter
-Version:	0.26.7
+Version:	0.27.2
 Release:	1
 License:	MIT
 Group:		Libraries
 #Source0Download: https://github.com/tree-sitter/tree-sitter/releases
 Source0:	https://github.com/tree-sitter/tree-sitter/archive/v%{version}/%{name}-%{version}.tar.gz
-# Source0-md5:	857b225a5119c7f3112254290aabedc9
+# Source0-md5:	b235d1bc3a3e0608eb8fc09e9f33f799
 # cargo vendor-filterer --platform='*-unknown-linux-*' --tier=2 --versioned-dirs && tar cJf tree-sitter-crates-VERSION.tar.xz vendor Cargo.lock
 Source1:	%{name}-crates-%{crates_ver}.tar.xz
-# Source1-md5:	7633219dd17e53b9a987540a455fb762
+# Source1-md5:	4cfa0a70407c56d401933bf478506c8b
 URL:		https://tree-sitter.github.io/
 BuildRequires:	rpmbuild(macros) >= 2.050
 %if %{with cli}
@@ -28,7 +28,7 @@ BuildRequires:	clang
 %ifnarch %arch_with_atomics64
 BuildRequires:	libatomic-devel
 %endif
-BuildRequires:	rust >= 1.84
+BuildRequires:	rust >= 1.90
 BuildRequires:	tar >= 1:1.22
 BuildRequires:	xz
 # rustc host libclang for bindgen
@@ -178,7 +178,7 @@ rm -rf $RPM_BUILD_ROOT
 %files
 %defattr(644,root,root,755)
 %doc LICENSE README.md
-%{_libdir}/libtree-sitter.so.0.26
+%{_libdir}/libtree-sitter.so.0.27
 
 %files devel
 %defattr(644,root,root,755)
